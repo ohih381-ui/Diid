@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A-Level Verb + Noun Collocations (1–200) - Flashcards</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      font-weight: 500;
+    }
+
+    .btn-shuffle {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-shuffle:active { transform: scale(0.96); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .badge-review {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Swipe & 3D Flip Scene */
+    .scene {
+      width: 100%;
+      height: 365px;
+      perspective: 1100px;
+      margin-bottom: 16px;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .swipe-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    .swipe-wrapper.dragging {
+      transition: none;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 24px 40px;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+      border: 2px solid #c7d2fe;
+      justify-content: flex-start;
+      padding-top: 52px;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pos-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .idiom-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .back-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: 260px;
+      padding-right: 2px;
+    }
+
+    .meaning-box {
+      background: #eef2ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #e0e7ff;
+    }
+
+    .meaning-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6366f1;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .meaning-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.42;
+    }
+
+    .example-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .example-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #059669;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .example-text {
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.48;
+      font-weight: 500;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 13px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Swipe Stamps (รู้ / ทวนทีหลัง) */
+    .swipe-stamp {
+      position: absolute;
+      top: 52px;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      border: 3px solid;
+      transition: opacity 0.08s linear;
+    }
+
+    .stamp-known {
+      left: 20px;
+      color: var(--success);
+      border-color: var(--success);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(-12deg);
+    }
+
+    .stamp-unknown {
+      right: 20px;
+      color: var(--danger);
+      border-color: var(--danger);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(12deg);
+    }
+
+    .swipe-guide {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-unknown { background: var(--danger); }
+    .btn-unknown:hover { background: var(--danger-hover); }
+    .btn-known { background: var(--success); }
+    .btn-known:hover { background: var(--success-hover); }
+
+    /* Summary Screen */
+    .summary {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .score-box {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .score-item {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .summary-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>A-Level Verb + Noun Collocations</h1>
+    <p id="totalSubtitle">รวมทั้งหมด 200 คำ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)</p>
+  </header>
+
+  <div class="controls">
+    <select id="categorySelect" onchange="changeCategory()">
+      <option value="all">ทั้งหมดทุกชุด (200 คำ: 1–200)</option>
+      <option value="1">ชุดที่ 1: พื้นฐานออกบ่อย (1–50)</option>
+      <option value="2">ชุดที่ 2: ตัวเลือกหลอก Cloze Test (51–100)</option>
+      <option value="3">ชุดที่ 3: ระดับ B2–C1 บทความวิชาการ (101–150)</option>
+      <option value="4">ชุดที่ 4: Near-Synonyms แยกบริบท (151–200)</option>
+    </select>
+    <button class="btn-shuffle" onclick="shuffleDeck()">🔀 สลับการ์ด</button>
+  </div>
+
+  <div id="studyArea">
+    <div class="status-bar">
+      <span id="counterText">การ์ดที่ 1 / 1</span>
+      <span id="modeBadge"></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="scene" id="cardScene">
+      <div class="swipe-wrapper" id="swipeWrapper">
+        <div class="swipe-stamp stamp-known" id="stampKnown">✅ รู้แล้ว</div>
+        <div class="swipe-stamp stamp-unknown" id="stampUnknown">🔁 ทวนทีหลัง</div>
+
+        <div class="card" id="flashcard">
+          <div class="card-face card-front">
+            <span class="card-tag" id="cardCatFront">ชุดที่ 1</span>
+            <span class="card-num" id="cardNumFront">#1</span>
+            <span class="pos-pill" id="posPill">verb + noun</span>
+            <div class="idiom-text" id="idiomText">Loading...</div>
+            <div class="hint">👆 แตะเพื่อพลิกดูคำแปล & ตัวอย่าง</div>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-tag" id="cardCatBack">คำแปลและตัวอย่างประโยค</span>
+            <span class="card-num" id="cardNumBack">#1</span>
+            <div class="back-content">
+              <div class="meaning-box">
+                <div class="meaning-label" id="meaningLabel">คำแปล</div>
+                <div class="meaning-text" id="meaningText">...</div>
+              </div>
+              <div class="example-box">
+                <div class="example-label">💡 ตัวอย่างประโยค</div>
+                <div class="example-text" id="exampleText">...</div>
+              </div>
+            </div>
+            <div class="hint">👈 ปัดซ้าย: เก็บไว้ทวน | ปัดขวา: รู้ 👉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swipe-guide">
+      <span>⬅️ ปัดซ้าย (เก็บไว้ทวน)</span>
+      <span>ปัดขวา (รู้แล้ว) ➡️</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-unknown" onclick="triggerSwipe('left')">❌ เก็บไว้ทวน</button>
+      <button class="btn btn-known" onclick="triggerSwipe('right')">✅ รู้แล้ว</button>
+    </div>
+  </div>
+
+  <div class="summary" id="summaryArea">
+    <h2 id="summaryTitle">จบรอบนี้แล้ว! 🎉</h2>
+    <p id="summaryDesc" style="color: var(--muted);">สรุปผลการท่องจำของคุณ</p>
+    <div class="score-box">
+      <div class="score-item">
+        <div class="score-num" style="color: var(--success);" id="knownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">จำได้ (ปัดขวา)</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" style="color: var(--danger);" id="unknownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">เก็บไว้ทวน (ปัดซ้าย)</div>
+      </div>
+    </div>
+    <div class="summary-btns">
+      <button class="btn btn-primary" id="reviewBtn" onclick="startReview()">🔁 ทวนเฉพาะคำที่ปัดซ้าย</button>
+      <button class="btn btn-outline" onclick="changeCategory()">🔄 เริ่มใหม่ทั้งหมด</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const allCards = [
+    { id: 1, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Commit a crime", pos: "verb + noun", th: "ก่ออาชญากรรม", ex: "Anyone who commits a crime must face the legal consequences. (ใครก็ตามที่ก่ออาชญากรรมจะต้องเผชิญกับผลทางกฎหมาย)" },
+    { id: 2, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make an effort", pos: "verb + noun", th: "พยายาม", ex: "She made a great effort to finish the project ahead of the deadline. (เธอพยายามอย่างมากที่จะทำโปรเจกต์ให้เสร็จก่อนกำหนด)" },
+    { id: 3, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Take action", pos: "verb + noun", th: "ดำเนินการ", ex: "The government must take immediate action to reduce air pollution. (รัฐบาลต้องดำเนินการโดยทันทีเพื่อลดมลพิษทางอากาศ)" },
+    { id: 4, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make a decision", pos: "verb + noun", th: "ตัดสินใจ", ex: "It is hard to make a decision without having all the facts. (เป็นเรื่องยากที่จะตัดสินใจโดยไม่มีข้อมูลทั้งหมด)" },
+    { id: 5, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Reach an agreement", pos: "verb + noun", th: "บรรลุข้อตกลง", ex: "After hours of negotiation, both sides finally reached an agreement. (หลังจากเจรจากันหลายชั่วโมง ทั้งสองฝ่ายก็บรรลุข้อตกลงกันในที่สุด)" },
+    { id: 6, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Draw a conclusion", pos: "verb + noun", th: "สรุปผล", ex: "We should gather more data before drawing any conclusions. (เราควรรวบรวมข้อมูลเพิ่มเติมก่อนที่จะสรุปผลใดๆ)" },
+    { id: 7, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Raise awareness", pos: "verb + noun", th: "สร้างความตระหนัก", ex: "The campaign aims to raise awareness about mental health issues. (แคมเปญนี้มีเป้าหมายเพื่อสร้างความตระหนักเกี่ยวกับปัญหาสุขภาพจิต)" },
+    { id: 8, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Take responsibility", pos: "verb + noun", th: "รับผิดชอบ", ex: "A good leader always takes responsibility for the team's mistakes. (ผู้นำที่ดีมักจะรับผิดชอบต่อความผิดพลาดของทีมเสมอ)" },
+    { id: 9, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Pay attention", pos: "verb + noun", th: "ให้ความสนใจ", ex: "Please pay close attention to the safety instructions before takeoff. (โปรดให้ความสนใจอย่างใกล้ชิดกับคำแนะนำด้านความปลอดภัยก่อนเครื่องขึ้น)" },
+    { id: 10, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make progress", pos: "verb + noun", th: "มีความก้าวหน้า", ex: "Students are making steady progress in their English speaking skills. (นักเรียนกำลังมีความก้าวหน้าอย่างต่อเนื่องในทักษะการพูดภาษาอังกฤษ)" },
+    { id: 11, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Conduct research", pos: "verb + noun", th: "ดำเนินการวิจัย", ex: "Scientists are conducting research on renewable energy sources. (นักวิทยาศาสตร์กำลังดำเนินการวิจัยเกี่ยวกับแหล่งพลังงานหมุนเวียน)" },
+    { id: 12, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Gather information", pos: "verb + noun", th: "รวบรวมข้อมูล", ex: "Journalists gather information from multiple reliable sources. (นักข่าวรวบรวมข้อมูลจากแหล่งที่น่าเชื่อถือหลายแห่ง)" },
+    { id: 13, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Collect evidence", pos: "verb + noun", th: "รวบรวมหลักฐาน", ex: "Detectives arrived at the scene to collect evidence. (นักสืบเดินทางมาถึงที่เกิดเหตุเพื่อรวบรวมหลักฐาน)" },
+    { id: 14, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Face a challenge", pos: "verb + noun", th: "เผชิญความท้าทาย", ex: "Small businesses often face a challenge in competing with large corporations. (ธุรกิจขนาดเล็กมักเผชิญความท้าทายในการแข่งขันกับบริษัทขนาดใหญ่)" },
+    { id: 15, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Overcome an obstacle", pos: "verb + noun", th: "เอาชนะอุปสรรค", ex: "With determination, she managed to overcome every obstacle in her path. (ด้วยความมุ่งมั่น เธอสามารถเอาชนะทุกอุปสรรคที่ขวางทางได้)" },
+    { id: 16, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Solve a problem", pos: "verb + noun", th: "แก้ปัญหา", ex: "Teamwork is essential when trying to solve a complex problem. (การทำงานเป็นทีมเป็นสิ่งจำเป็นเมื่อพยายามแก้ปัญหาที่ซับซ้อน)" },
+    { id: 17, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Cause damage", pos: "verb + noun", th: "ก่อให้เกิดความเสียหาย", ex: "The severe storm caused extensive damage to coastal towns. (พายุรุนแรงก่อให้เกิดความเสียหายอย่างกว้างขวางต่อเมืองชายฝั่ง)" },
+    { id: 18, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Pose a threat", pos: "verb + noun", th: "ก่อให้เกิดภัยคุกคาม", ex: "Plastic waste poses a serious threat to marine ecosystems. (ขยะพลาสติกเป็นภัยคุกคามร้ายแรงต่อระบบนิเวศทางทะเล)" },
+    { id: 19, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Have an impact", pos: "verb + noun", th: "มีผลกระทบ", ex: "Social media has a powerful impact on modern communication. (โซเชียลมีเดียมีผลกระทบอย่างมากต่อการสื่อสารในยุคปัจจุบัน)" },
+    { id: 20, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Play a role", pos: "verb + noun", th: "มีบทบาท", ex: "Diet and exercise play a crucial role in preventing chronic diseases. (อาหารและการออกกำลังกายมีบทบาทสำคัญในการป้องกันโรคเรื้อรัง)" },
+    { id: 21, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Take advantage", pos: "verb + noun", th: "ใช้ประโยชน์", ex: "Students should take advantage of the free online library resources. (นักเรียนควรใช้ประโยชน์จากแหล่งข้อมูลห้องสมุดออนไลน์ฟรี)" },
+    { id: 22, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make a contribution", pos: "verb + noun", th: "มีส่วนช่วย", ex: "Everyone can make a contribution to protecting the environment. (ทุกคนสามารถมีส่วนช่วยในการปกป้องสิ่งแวดล้อมได้)" },
+    { id: 23, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Meet a requirement", pos: "verb + noun", th: "ตรงตามข้อกำหนด", ex: "Applicants must meet all the requirements listed on the website. (ผู้สมัครต้องมีคุณสมบัติตรงตามข้อกำหนดทั้งหมดที่ระบุไว้บนเว็บไซต์)" },
+    { id: 24, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Fulfill a promise", pos: "verb + noun", th: "รักษาคำสัญญา", ex: "He worked hard to fulfill a promise he had made to his parents. (เขาทำงานหนักเพื่อรักษาคำสัญญาที่เคยให้ไว้กับพ่อแม่)" },
+    { id: 25, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Keep a secret", pos: "verb + noun", th: "เก็บความลับ", ex: "I told you because I know I can trust you to keep a secret. (ฉันบอกคุณเพราะรู้ว่าไว้ใจให้คุณเก็บความลับได้)" },
+    { id: 26, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Break a promise", pos: "verb + noun", th: "ผิดสัญญา", ex: "If you break a promise, people will lose trust in you. (ถ้าคุณผิดสัญญา ผู้คนจะหมดความไว้วางใจในตัวคุณ)" },
+    { id: 27, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Give an explanation", pos: "verb + noun", th: "ให้คำอธิบาย", ex: "The manager gave a clear explanation for the sudden policy change. (ผู้จัดการให้คำอธิบายที่ชัดเจนสำหรับการเปลี่ยนแปลงนโยบายอย่างกะทันหัน)" },
+    { id: 28, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Express an opinion", pos: "verb + noun", th: "แสดงความคิดเห็น", ex: "In a democracy, citizens are free to express an opinion peacefully. (ในระบอบประชาธิปไตย พลเมืองมีอิสระที่จะแสดงความคิดเห็นอย่างสันติ)" },
+    { id: 29, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make an assumption", pos: "verb + noun", th: "ตั้งข้อสมมติ", ex: "It is dangerous to make an assumption without checking the evidence. (เป็นเรื่องอันตรายที่จะตั้งข้อสมมติโดยไม่ตรวจสอบหลักฐาน)" },
+    { id: 30, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Reach a conclusion", pos: "verb + noun", th: "ได้ข้อสรุป", ex: "The committee reached a conclusion after reviewing all proposals. (คณะกรรมการได้ข้อสรุปหลังจากพิจารณาข้อเสนอทั้งหมดแล้ว)" },
+    { id: 31, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Gain experience", pos: "verb + noun", th: "ได้รับประสบการณ์", ex: "Internships help university students gain practical experience. (การฝึกงานช่วยให้นักศึกษามหาวิทยาลัยได้รับประสบการณ์จริง)" },
+    { id: 32, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Acquire knowledge", pos: "verb + noun", th: "ได้รับความรู้", ex: "Reading widely is one of the best ways to acquire knowledge. (การอ่านอย่างกว้างขวางเป็นหนึ่งในวิธีที่ดีที่สุดในการได้รับความรู้)" },
+    { id: 33, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Develop a skill", pos: "verb + noun", th: "พัฒนาทักษะ", ex: "You need regular practice to develop a new language skill. (คุณต้องฝึกฝนอย่างสม่ำเสมอเพื่อพัฒนาทักษะทางภาษาใหม่)" },
+    { id: 34, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Set a goal", pos: "verb + noun", th: "ตั้งเป้าหมาย", ex: "Setting a realistic goal helps keep you motivated. (การตั้งเป้าหมายที่เป็นจริงได้ช่วยให้คุณมีแรงจูงใจอยู่เสมอ)" },
+    { id: 35, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Achieve success", pos: "verb + noun", th: "ประสบความสำเร็จ", ex: "Hard work and perseverance are key to achieving long-term success. (ความขยันและความเพียรเป็นกุญแจสำคัญสู่การประสบความสำเร็จในระยะยาว)" },
+    { id: 36, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make a mistake", pos: "verb + noun", th: "ทำผิดพลาด", ex: "Everyone makes a mistake occasionally; what matters is learning from it. (ทุกคนทำผิดพลาดได้เป็นครั้งคราว สิ่งสำคัญคือการเรียนรู้จากมัน)" },
+    { id: 37, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Take a risk", pos: "verb + noun", th: "เสี่ยง", ex: "Entrepreneurs often have to take a risk to launch a new product. (ผู้ประกอบการมักจะต้องยอมเสี่ยงเพื่อเปิดตัวผลิตภัณฑ์ใหม่)" },
+    { id: 38, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Face consequences", pos: "verb + noun", th: "เผชิญผลที่ตามมา", ex: "Those who ignore safety regulations may face severe consequences. (ผู้ที่เพิกเฉยต่อกฎความปลอดภัยอาจต้องเผชิญกับผลลัพธ์ที่ร้ายแรง)" },
+    { id: 39, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Meet expectations", pos: "verb + noun", th: "เป็นไปตามความคาดหวัง", ex: "The hotel service was excellent and completely met our expectations. (บริการของโรงแรมยอดเยี่ยมมากและเป็นไปตามความคาดหวังของเราทุกประการ)" },
+    { id: 40, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Break a habit", pos: "verb + noun", th: "เลิกนิสัย", ex: "It takes time and discipline to break a bad habit like staying up late. (ต้องใช้เวลาและวินัยในการเลิกนิสัยที่ไม่ดีอย่างการนอนดึก)" },
+    { id: 41, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Raise a question", pos: "verb + noun", th: "ตั้งคำถาม", ex: "The report raises an important question about data privacy. (รายงานฉบับนี้ตั้งคำถามสำคัญเกี่ยวกับความเป็นส่วนตัวของข้อมูล)" },
+    { id: 42, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Draw attention", pos: "verb + noun", th: "ดึงดูดความสนใจ", ex: "The bright poster was designed to draw attention to the charity event. (โปสเตอร์สีสันสดใสถูกออกแบบมาเพื่อดึงดูดความสนใจไปยังงานการกุศล)" },
+    { id: 43, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make an impression", pos: "verb + noun", th: "สร้างความประทับใจ", ex: "Dressing neatly helps you make a good first impression at an interview. (การแต่งกายสุภาพเรียบร้อยช่วยให้คุณสร้างความประทับใจแรกที่ดีในการสัมภาษณ์)" },
+    { id: 44, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Give priority", pos: "verb + noun", th: "ให้ความสำคัญเป็นอันดับแรก", ex: "Hospitals give priority to patients with life-threatening conditions. (โรงพยาบาลให้ความสำคัญเป็นอันดับแรกกับผู้ป่วยที่มีอาการเป็นอันตรายถึงชีวิต)" },
+    { id: 45, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Take measures", pos: "verb + noun", th: "ใช้มาตรการ", ex: "The school took measures to improve campus security. (โรงเรียนใช้มาตรการต่างๆ เพื่อยกระดับความปลอดภัยในสถานศึกษา)" },
+    { id: 46, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Provide assistance", pos: "verb + noun", th: "ให้ความช่วยเหลือ", ex: "Volunteers arrived quickly to provide assistance to flood victims. (อาสาสมัครเดินทางมาถึงอย่างรวดเร็วเพื่อให้ความช่วยเหลือผู้ประสบภัยน้ำท่วม)" },
+    { id: 47, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Offer support", pos: "verb + noun", th: "ให้การสนับสนุน", ex: "Friends and family offered emotional support during her recovery. (เพื่อนและครอบครัวให้การสนับสนุนทางจิตใจระหว่างที่เธอพักฟื้น)" },
+    { id: 48, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Provide evidence", pos: "verb + noun", th: "ให้หลักฐาน", ex: "The study provides strong evidence linking sleep quality to memory. (การศึกษานี้ให้หลักฐานที่ชัดเจนซึ่งเชื่อมโยงคุณภาพการนอนหลับกับความจำ)" },
+    { id: 49, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Reach a compromise", pos: "verb + noun", th: "บรรลุข้อตกลงประนีประนอม", ex: "Neither side got everything they wanted, so they reached a compromise. (ไม่มีฝ่ายใดได้ทุกอย่างที่ต้องการ พวกเขาจึงบรรลุข้อตกลงประนีประนอมกัน)" },
+    { id: 50, cat: "1", catName: "ชุดที่ 1 (1–50)", en: "Make a prediction", pos: "verb + noun", th: "คาดการณ์", ex: "Economists make predictions based on current market trends. (นักเศรษฐศาสตร์ทำการคาดการณ์โดยอิงจากแนวโน้มตลาดในปัจจุบัน)" },
+    { id: 51, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Take into account", pos: "verb + noun", th: "คำนึงถึง", ex: "We must take weather conditions into account when planning an outdoor event. (เราต้องคำนึงถึงสภาพอากาศเมื่อวางแผนจัดงานกลางแจ้ง)" },
+    { id: 52, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Make an attempt", pos: "verb + noun", th: "พยายาม", ex: "He made an attempt to break the world record in the 100-meter sprint. (เขาพยายามทำลายสถิติโลกในการวิ่งระยะสั้น 100 เมตร)" },
+    { id: 53, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Reach a target", pos: "verb + noun", th: "บรรลุเป้าหมาย", ex: "The sales team worked overtime to reach their monthly target. (ทีมขายทำงานล่วงเวลาเพื่อบรรลุเป้าหมายประจำเดือน)" },
+    { id: 54, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Achieve a balance", pos: "verb + noun", th: "ทำให้เกิดความสมดุล", ex: "Many workers struggle to achieve a balance between work and personal life. (คนทำงานจำนวนมากพยายามอย่างหนักเพื่อสร้างสมดุลระหว่างงานและชีวิตส่วนตัว)" },
+    { id: 55, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Bear responsibility", pos: "verb + noun", th: "แบกรับความรับผิดชอบ", ex: "Parents bear responsibility for guiding their children's moral development. (พ่อแม่แบกรับความรับผิดชอบในการชี้นำพัฒนาการทางศีลธรรมของลูก)" },
+    { id: 56, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Take precautions", pos: "verb + noun", th: "ใช้มาตรการป้องกัน", ex: "Hikers should take precautions against sudden changes in mountain weather. (นักเดินป่าควรใช้มาตรการป้องกันการเปลี่ยนแปลงอย่างกะทันหันของสภาพอากาศบนภูเขา)" },
+    { id: 57, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Make a complaint", pos: "verb + noun", th: "ร้องเรียน", ex: "A customer called to make a complaint about the delayed delivery. (ลูกค้าโทรศัพท์เข้ามาเพื่อร้องเรียนเกี่ยวกับการจัดส่งที่ล่าช้า)" },
+    { id: 58, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Lodge a complaint", pos: "verb + noun", th: "ยื่นเรื่องร้องเรียน", ex: "Residents decided to lodge a formal complaint with the local council. (ผู้อยู่อาศัยตัดสินใจยื่นเรื่องร้องเรียนอย่างเป็นทางการต่อสภาท้องถิ่น)" },
+    { id: 59, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "File a report", pos: "verb + noun", th: "ยื่นรายงาน", ex: "After the car accident, she went to the police station to file a report. (หลังเกิดอุบัติเหตุทางรถยนต์ เธอไปที่สถานีตำรวจเพื่อยื่นรายงาน/แจ้งความ)" },
+    { id: 60, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Conduct an experiment", pos: "verb + noun", th: "ทำการทดลอง", ex: "The chemistry class conducted an experiment to test water acidity. (ชั้นเรียนวิชาเคมีทำการทดลองเพื่อทดสอบความเป็นกรดของน้ำ)" },
+    { id: 61, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Carry out an investigation", pos: "verb + noun", th: "ดำเนินการสอบสวน", ex: "Police are carrying out an investigation into the cause of the fire. (ตำรวจกำลังดำเนินการสอบสวนหาสาเหตุของเพลิงไหม้)" },
+    { id: 62, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Draw a distinction", pos: "verb + noun", th: "แยกแยะความแตกต่าง", ex: "The author draws a clear distinction between facts and personal beliefs. (ผู้เขียนแยกแยะความแตกต่างอย่างชัดเจนระหว่างข้อเท็จจริงกับความเชื่อส่วนตัว)" },
+    { id: 63, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Make a distinction", pos: "verb + noun", th: "จำแนกความแตกต่าง", ex: "Laws often make a distinction between intentional acts and accidents. (กฎหมายมักจำแนกความแตกต่างระหว่างการกระทำโดยเจตนากับอุบัติเหตุ)" },
+    { id: 64, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Reach a decision", pos: "verb + noun", th: "ตัดสินใจ", ex: "The jury took three days to reach a final decision. (คณะลูกขุนใช้เวลาสามวันในการตัดสินใจขั้นสุดท้าย)" },
+    { id: 65, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Come to a conclusion", pos: "verb + noun", th: "ได้ข้อสรุป", ex: "After reading the evidence, we came to the conclusion that the theory was valid. (หลังจากอ่านหลักฐาน เราก็ได้ข้อสรุปว่าทฤษฎีนี้ถูกต้อง)" },
+    { id: 66, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Provide insight", pos: "verb + noun", th: "ให้ข้อมูลเชิงลึก", ex: "The documentary provides valuable insight into life in the Arctic. (สารคดีเรื่องนี้ให้ข้อมูลเชิงลึกที่มีคุณค่าเกี่ยวกับชีวิตในแถบอาร์กติก)" },
+    { id: 67, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Gain access", pos: "verb + noun", th: "ได้รับสิทธิ์เข้าถึง", ex: "Researchers need special clearance to gain access to the confidential files. (นักวิจัยต้องได้รับอนุญาตเป็นพิเศษเพื่อเข้าถึงไฟล์ข้อมูลลับ)" },
+    { id: 68, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Obtain permission", pos: "verb + noun", th: "ได้รับอนุญาต", ex: "You must obtain permission from the landowner before filming on the property. (คุณต้องได้รับอนุญาตจากเจ้าของที่ดินก่อนถ่ายทำในพื้นที่)" },
+    { id: 69, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Secure funding", pos: "verb + noun", th: "จัดหาเงินทุนได้", ex: "The startup successfully secured funding from international investors. (สตาร์ทอัพสามารถจัดหาเงินทุนจากนักลงทุนต่างชาติได้สำเร็จ)" },
+    { id: 70, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Attract attention", pos: "verb + noun", th: "ดึงดูดความสนใจ", ex: "The unusual architecture of the museum attracts global attention. (สถาปัตยกรรมที่แปลกตาของพิพิธภัณฑ์ดึงดูดความสนใจจากทั่วโลก)" },
+    { id: 71, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Capture attention", pos: "verb + noun", th: "ดึงความสนใจ", ex: "A strong opening sentence immediately captures the reader's attention. (ประโยคเปิดเรื่องที่ทรงพลังช่วยดึงความสนใจของผู้อ่านได้ทันที)" },
+    { id: 72, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Spark interest", pos: "verb + noun", th: "จุดประกายความสนใจ", ex: "The space mission sparked widespread interest in astronomy among students. (ภารกิจอวกาศจุดประกายความสนใจด้านดาราศาสตร์อย่างกว้างขวางในหมู่นักเรียน)" },
+    { id: 73, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Trigger a reaction", pos: "verb + noun", th: "กระตุ้นให้เกิดปฏิกิริยา", ex: "Certain foods can trigger a severe allergic reaction in sensitive individuals. (อาหารบางชนิดสามารถกระตุ้นให้เกิดปฏิกิริยาแพ้อย่างรุนแรงในผู้ที่มีอาการแพ้ง่าย)" },
+    { id: 74, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Fuel speculation", pos: "verb + noun", th: "กระตุ้นการคาดเดา", ex: "The CEO's sudden resignation fueled speculation about a company merger. (การลาออกอย่างกะทันหันของซีอีโอกระตุ้นให้เกิดการคาดเดาเกี่ยวกับการควบรวมบริษัท)" },
+    { id: 75, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Generate revenue", pos: "verb + noun", th: "สร้างรายได้", ex: "Tourism generates substantial revenue for the local economy. (การท่องเที่ยวสร้างรายได้อย่างมหาศาลให้กับเศรษฐกิจท้องถิ่น)" },
+    { id: 76, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Earn a living", pos: "verb + noun", th: "หาเลี้ยงชีพ", ex: "Many freelance artists earn a living by selling digital illustrations online. (ศิลปินอิสระจำนวนมากหาเลี้ยงชีพด้วยการขายภาพวาดดิจิทัลออนไลน์)" },
+    { id: 77, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Make a living", pos: "verb + noun", th: "ประกอบอาชีพหาเลี้ยงชีพ", ex: "He makes a living as a translator for international publishing houses. (เขาประกอบอาชีพหาเลี้ยงชีพด้วยการเป็นนักแปลให้สำนักพิมพ์ต่างประเทศ)" },
+    { id: 78, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Pay a fine", pos: "verb + noun", th: "จ่ายค่าปรับ", ex: "Drivers caught speeding on the highway have to pay a heavy fine. (ผู้ขับขี่ที่ถูกจับได้ว่าขับรถเร็วเกินกำหนดบนทางหลวงต้องจ่ายค่าปรับสูง)" },
+    { id: 79, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Break the law", pos: "verb + noun", th: "ฝ่าฝืนกฎหมาย", ex: "Ignorance is not an excuse when someone breaks the law. (ความไม่รู้ไม่ใช่ข้อแก้ตัวเมื่อมีใครฝ่าฝืนกฎหมาย)" },
+    { id: 80, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Face charges", pos: "verb + noun", th: "เผชิญข้อกล่าวหา", ex: "The suspect will face charges of theft and property damage in court. (ผู้ต้องสงสัยจะต้องเผชิญข้อกล่าวหาลักทรัพย์และทำให้เสียทรัพย์ในชั้นศาล)" },
+    { id: 81, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Commit fraud", pos: "verb + noun", th: "ฉ้อโกง", ex: "The company director was sentenced to prison for committing financial fraud. (กรรมการบริษัทถูกตัดสินจำคุกฐานฉ้อโกงทางการเงิน)" },
+    { id: 82, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Take a toll", pos: "verb + noun", th: "ส่งผลกระทบอย่างหนัก", ex: "Lack of sleep eventually takes a heavy toll on both physical and mental health. (การอดนอนส่งผลกระทบอย่างหนักต่อทั้งสุขภาพกายและสุขภาพจิตในที่สุด)" },
+    { id: 83, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Cause concern", pos: "verb + noun", th: "ก่อให้เกิดความกังวล", ex: "Rising sea levels have caused growing concern among island nations. (ระดับน้ำทะเลที่สูงขึ้นก่อให้เกิดความกังวลเพิ่มขึ้นในหมู่ประเทศที่เป็นเกาะ)" },
+    { id: 84, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Raise concerns", pos: "verb + noun", th: "แสดงความกังวล", ex: "Parents raised concerns about the amount of screen time in classrooms. (ผู้ปกครองแสดงความกังวลเกี่ยวกับระยะเวลาการใช้หน้าจอในห้องเรียน)" },
+    { id: 85, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Address an issue", pos: "verb + noun", th: "จัดการประเด็นปัญหา", ex: "The city council held a meeting to address the issue of traffic congestion. (สภาเทศบาลจัดการประชุมเพื่อจัดการประเด็นปัญหาการจราจรติดขัด)" },
+    { id: 86, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Tackle a problem", pos: "verb + noun", th: "จัดการปัญหา", ex: "New policies were introduced to tackle the problem of youth unemployment. (มีการนำนโยบายใหม่มาใช้เพื่อจัดการปัญหาการว่างงานของเยาวชน)" },
+    { id: 87, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Resolve a conflict", pos: "verb + noun", th: "แก้ไขความขัดแย้ง", ex: "Open dialogue is the most effective way to resolve a conflict peacefully. (การพูดคุยอย่างเปิดอกเป็นวิธีที่มีประสิทธิภาพที่สุดในการแก้ไขความขัดแย้งอย่างสันติ)" },
+    { id: 88, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Reach a compromise", pos: "verb + noun", th: "บรรลุข้อตกลงประนีประนอม", ex: "Both parties had to make concessions in order to reach a compromise. (ทั้งสองฝ่ายต่างต้องยอมผ่อนปรนเพื่อบรรลุข้อตกลงประนีประนอม)" },
+    { id: 89, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Maintain standards", pos: "verb + noun", th: "รักษามาตรฐาน", ex: "The restaurant inspects its ingredients daily to maintain high standards. (ร้านอาหารตรวจสอบวัตถุดิบทุกวันเพื่อรักษามาตรฐานระดับสูง)" },
+    { id: 90, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Set a precedent", pos: "verb + noun", th: "สร้างบรรทัดฐาน", ex: "The court's ruling set an important legal precedent for future cases. (คำตัดสินของศาลได้สร้างบรรทัดฐานทางกฎหมายที่สำคัญสำหรับคดีในอนาคต)" },
+    { id: 91, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Exercise control", pos: "verb + noun", th: "ใช้อำนาจควบคุม", ex: "Parents should exercise some control over what young children watch online. (พ่อแม่ควรควบคุมดูแลสิ่งที่เด็กเล็กดูทางออนไลน์บ้าง)" },
+    { id: 92, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Exert influence", pos: "verb + noun", th: "ใช้อิทธิพล", ex: "Peer groups often exert a strong influence on teenagers' behavior. (กลุ่มเพื่อนมักมีอิทธิพลอย่างมากต่อพฤติกรรมของวัยรุ่น)" },
+    { id: 93, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Play a part", pos: "verb + noun", th: "มีส่วนร่วม", ex: "Every citizen can play a part in reducing household energy consumption. (พลเมืองทุกคนสามารถมีส่วนร่วมในการลดการใช้พลังงานในครัวเรือนได้)" },
+    { id: 94, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Take effect", pos: "verb + noun", th: "มีผลบังคับใช้", ex: "The new environmental regulations will take effect starting next month. (กฎระเบียบด้านสิ่งแวดล้อมฉบับใหม่จะมีผลบังคับใช้ตั้งแต่เดือนหน้าเป็นต้นไป)" },
+    { id: 95, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Have access", pos: "verb + noun", th: "สามารถเข้าถึงได้", ex: "Millions of people in remote areas still do not have access to clean water. (ผู้คนหลายล้านคนในพื้นที่ห่างไกลยังไม่สามารถเข้าถึงน้ำสะอาดได้)" },
+    { id: 96, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Pose a challenge", pos: "verb + noun", th: "ก่อให้เกิดความท้าทาย", ex: "An aging population poses a major economic challenge for many countries. (ประชากรสูงวัยก่อให้เกิดความท้าทายทางเศรษฐกิจครั้งใหญ่สำหรับหลายประเทศ)" },
+    { id: 97, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Undertake a task", pos: "verb + noun", th: "รับหน้าที่ดำเนินงาน", ex: "She willingly undertook the difficult task of organizing the conference. (เธอเต็มใจรับหน้าที่อันยากลำบากในการจัดการประชุมครั้งนี้)" },
+    { id: 98, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Fulfill a need", pos: "verb + noun", th: "ตอบสนองความต้องการ", ex: "The new community center fulfills a vital need for after-school programs. (ศูนย์ชุมชนแห่งใหม่ช่วยตอบสนองความต้องการสำคัญสำหรับกิจกรรมหลังเลิกเรียน)" },
+    { id: 99, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Meet a demand", pos: "verb + noun", th: "ตอบสนองความต้องการ", ex: "Factories increased production to meet the growing demand for electric cars. (โรงงานเพิ่มกำลังการผลิตเพื่อตอบสนองความต้องการรถยนต์ไฟฟ้าที่เพิ่มขึ้น)" },
+    { id: 100, cat: "2", catName: "ชุดที่ 2 (51–100)", en: "Make a difference", pos: "verb + noun", th: "สร้างความเปลี่ยนแปลง", ex: "Even small daily actions can make a big difference in saving water. (แม้แต่การกระทำเล็กๆ น้อยๆ ในแต่ละวันก็สามารถสร้างความเปลี่ยนแปลงครั้งใหญ่ในการประหยัดน้ำได้)" },
+    { id: 101, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Reach a consensus", pos: "verb + noun", th: "บรรลุฉันทามติ", ex: "World leaders struggled to reach a consensus on carbon emission targets. (ผู้นำโลกพยายามอย่างหนักเพื่อบรรลุฉันทามติเรื่องเป้าหมายการปล่อยคาร์บอน)" },
+    { id: 102, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Strike a balance", pos: "verb + noun", th: "สร้างความสมดุล", ex: "Governments must strike a balance between economic growth and conservation. (รัฐบาลต้องสร้างความสมดุลระหว่างการเติบโตทางเศรษฐกิจและการอนุรักษ์)" },
+    { id: 103, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Draw a parallel", pos: "verb + noun", th: "เปรียบเทียบความคล้ายคลึง", ex: "Historians often draw a parallel between the two economic crises. (นักประวัติศาสตร์มักเปรียบเทียบความคล้ายคลึงระหว่างวิกฤตเศรษฐกิจทั้งสองครั้ง)" },
+    { id: 104, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Make a commitment", pos: "verb + noun", th: "ให้คำมั่นสัญญา", ex: "The company made a commitment to achieve net-zero emissions by 2040. (บริษัทให้คำมั่นสัญญาว่าจะบรรลุการปล่อยก๊าซเรือนกระจกสุทธิเป็นศูนย์ภายในปี 2040)" },
+    { id: 105, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Take a stance", pos: "verb + noun", th: "แสดงจุดยืน", ex: "The organization took a firm stance against workplace discrimination. (องค์กรแสดงจุดยืนอย่างหนักแน่นในการต่อต้านการเลือกปฏิบัติในที่ทำงาน)" },
+    { id: 106, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Adopt an approach", pos: "verb + noun", th: "นำแนวทางมาใช้", ex: "The school adopted a more interactive approach to teaching science. (โรงเรียนนำแนวทางการสอนวิทยาศาสตร์ที่เน้นการมีส่วนร่วมมากขึ้นมาใช้)" },
+    { id: 107, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Pursue a goal", pos: "verb + noun", th: "มุ่งสู่เป้าหมาย", ex: "She moved abroad to pursue her goal of becoming an astrophysicist. (เธอย้ายไปต่างประเทศเพื่อมุ่งสู่เป้าหมายในการเป็นนักฟิสิกส์ดาราศาสตร์)" },
+    { id: 108, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Achieve an objective", pos: "verb + noun", th: "บรรลุวัตถุประสงค์", ex: "Clear planning helped the team achieve every objective on schedule. (การวางแผนที่ชัดเจนช่วยให้ทีมบรรลุวัตถุประสงค์ทุกข้อตรงตามกำหนดเวลา)" },
+    { id: 109, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Set a priority", pos: "verb + noun", th: "กำหนดสิ่งสำคัญเป็นอันดับแรก", ex: "Effective time management requires setting clear priorities each day. (การบริหารเวลาที่มีประสิทธิภาพจำเป็นต้องกำหนดลำดับความสำคัญที่ชัดเจนในแต่ละวัน)" },
+    { id: 110, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Establish a connection", pos: "verb + noun", th: "สร้างความเชื่อมโยง", ex: "Researchers established a direct connection between air quality and asthma. (นักวิจัยสร้างข้อพิสูจน์ความเชื่อมโยงโดยตรงระหว่างคุณภาพอากาศกับโรคหอบหืด)" },
+    { id: 111, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Forge an alliance", pos: "verb + noun", th: "สร้างพันธมิตร", ex: "The two universities forged an alliance to share research facilities. (มหาวิทยาลัยทั้งสองแห่งสร้างพันธมิตรร่วมกันเพื่อแบ่งปันสิ่งอำนวยความสะดวกด้านการวิจัย)" },
+    { id: 112, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Build a reputation", pos: "verb + noun", th: "สร้างชื่อเสียง", ex: "Over twenty years, the clinic built a reputation for compassionate care. (ตลอดยี่สิบปี คลินิกได้สร้างชื่อเสียงในด้านการดูแลเอาใจใส่อย่างเมตตา)" },
+    { id: 113, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Damage a reputation", pos: "verb + noun", th: "ทำลายชื่อเสียง", ex: "A single data breach can severely damage a company's reputation. (การรั่วไหลของข้อมูลเพียงครั้งเดียวสามารถทำลายชื่อเสียงของบริษัทได้อย่างรุนแรง)" },
+    { id: 114, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Restore confidence", pos: "verb + noun", th: "ฟื้นฟูความเชื่อมั่น", ex: "The central bank introduced reforms to restore confidence in the currency. (ธนาคารกลางนำการปฏิรูปมาใช้เพื่อฟื้นฟูความเชื่อมั่นในค่าเงิน)" },
+    { id: 115, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Gain recognition", pos: "verb + noun", th: "ได้รับการยอมรับ", ex: "Her innovative research gradually gained international recognition. (งานวิจัยเชิงนวัตกรรมของเธอค่อยๆ ได้รับการยอมรับในระดับนานาชาติ)" },
+    { id: 116, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Earn respect", pos: "verb + noun", th: "ได้รับความเคารพ", ex: "He earned the respect of his colleagues through honesty and hard work. (เขาได้รับความเคารพจากเพื่อนร่วมงานด้วยความซื่อสัตย์และความขยัน)" },
+    { id: 117, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Win support", pos: "verb + noun", th: "ได้รับการสนับสนุน", ex: "The proposal won broad support from both environmental groups and businesses. (ข้อเสนอดังกล่าวได้รับการสนับสนุนอย่างกว้างขวางจากทั้งกลุ่มสิ่งแวดล้อมและภาคธุรกิจ)" },
+    { id: 118, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Secure approval", pos: "verb + noun", th: "ได้รับการอนุมัติ", ex: "The construction project must secure approval from the environmental agency first. (โครงการก่อสร้างต้องได้รับการอนุมัติจากหน่วยงานสิ่งแวดล้อมเสียก่อน)" },
+    { id: 119, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Grant permission", pos: "verb + noun", th: "อนุญาต", ex: "The committee granted permission for the festival to be held in the park. (คณะกรรมการอนุญาตให้จัดงานเทศกาลภายในสวนสาธารณะได้)" },
+    { id: 120, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Deny access", pos: "verb + noun", th: "ปฏิเสธการเข้าถึง", ex: "Users without a valid password will be denied access to the database. (ผู้ใช้ที่ไม่มีรหัสผ่านที่ถูกต้องจะถูกปฏิเสธการเข้าถึงฐานข้อมูล)" },
+    { id: 121, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Impose restrictions", pos: "verb + noun", th: "กำหนดข้อจำกัด", ex: "Authorities imposed water restrictions during the severe summer drought. (ทางการกำหนดข้อจำกัดการใช้น้ำในช่วงภัยแล้งรุนแรงในฤดูร้อน)" },
+    { id: 122, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Lift a ban", pos: "verb + noun", th: "ยกเลิกคำสั่งห้าม", ex: "The government decided to lift a ban on imported agricultural products. (รัฐบาลตัดสินใจยกเลิกคำสั่งห้ามนำเข้าสินค้าเกษตร)" },
+    { id: 123, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Enforce a ban", pos: "verb + noun", th: "บังคับใช้คำสั่งห้าม", ex: "Park rangers strictly enforce a ban on campfires during the dry season. (เจ้าหน้าที่อุทยานบังคับใช้คำสั่งห้ามก่อกองไฟอย่างเข้มงวดในช่วงฤดูแล้ง)" },
+    { id: 124, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Introduce reforms", pos: "verb + noun", th: "นำการปฏิรูปมาใช้", ex: "The ministry introduced education reforms to modernize the curriculum. (กระทรวงนำการปฏิรูปการศึกษามาใช้เพื่อปรับปรุงหลักสูตรให้ทันสมัย)" },
+    { id: 125, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Implement measures", pos: "verb + noun", th: "ดำเนินมาตรการ", ex: "Airports implemented stricter screening measures to ensure passenger safety. (สนามบินดำเนินมาตรการคัดกรองที่เข้มงวดขึ้นเพื่อรับรองความปลอดภัยของผู้โดยสาร)" },
+    { id: 126, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Adopt legislation", pos: "verb + noun", th: "นำกฎหมายมาใช้", ex: "Several countries have adopted legislation to regulate artificial intelligence. (หลายประเทศได้นำกฎหมายมาใช้เพื่อกำกับดูแลปัญญาประดิษฐ์)" },
+    { id: 127, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Enact a law", pos: "verb + noun", th: "ออกกฎหมาย", ex: "Parliament enacted a law protecting endangered wildlife habitats. (รัฐสภาออกกฎหมายคุ้มครองถิ่นที่อยู่อาศัยของสัตว์ป่าใกล้สูญพันธุ์)" },
+    { id: 128, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Amend a law", pos: "verb + noun", th: "แก้ไขกฎหมาย", ex: "Lawmakers voted to amend a law regarding digital copyright protection. (ฝ่ายนิติบัญญัติลงมติแก้ไขกฎหมายเกี่ยวกับการคุ้มครองลิขสิทธิ์ดิจิทัล)" },
+    { id: 129, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Uphold the law", pos: "verb + noun", th: "ยึดมั่นและรักษากฎหมาย", ex: "Police officers take an oath to uphold the law fairly and impartially. (เจ้าหน้าที่ตำรวจปฏิญาณตนที่จะรักษากฎหมายอย่างยุติธรรมและไม่ลำเอียง)" },
+    { id: 130, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Violates human rights / Violate human rights", pos: "verb + noun", th: "ละเมิดสิทธิมนุษยชน", ex: "International treaties condemn any regime that violates human rights. (สนธิสัญญาระหว่างประเทศประณามระบอบการปกครองใดๆ ที่ละเมิดสิทธิมนุษยชน)" },
+    { id: 131, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Alleviate poverty", pos: "verb + noun", th: "บรรเทาความยากจน", ex: "Access to quality education is proven to help alleviate poverty. (การเข้าถึงการศึกษาที่มีคุณภาพได้รับการพิสูจน์แล้วว่าช่วยบรรเทาความยากจนได้)" },
+    { id: 132, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Worsen inequality", pos: "verb + noun", th: "ทำให้ความเหลื่อมล้ำแย่ลง", ex: "Unequal access to technology can worsen inequality between urban and rural areas. (การเข้าถึงเทคโนโลยีที่ไม่เท่าเทียมอาจทำให้ความเหลื่อมล้ำระหว่างเมืองและชนบทแย่ลง)" },
+    { id: 133, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Exacerbate tensions", pos: "verb + noun", th: "ทำให้ความตึงเครียดรุนแรงขึ้น", ex: "Misinformation on social media can easily exacerbate social tensions. (ข้อมูลเท็จบนโซเชียลมีเดียสามารถทำให้ความตึงเครียดทางสังคมรุนแรงขึ้นได้ง่าย)" },
+    { id: 134, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Mitigate the impact", pos: "verb + noun", th: "บรรเทาผลกระทบ", ex: "Planting mangrove forests helps mitigate the impact of coastal storms. (การปลูกป่าชายเลนช่วยบรรเทาผลกระทบจากพายุชายฝั่ง)" },
+    { id: 135, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Minimize risks", pos: "verb + noun", th: "ลดความเสี่ยงให้น้อยที่สุด", ex: "Following laboratory protocols helps minimize risks during chemical experiments. (การปฏิบัติตามระเบียบห้องปฏิบัติการช่วยลดความเสี่ยงให้น้อยที่สุดระหว่างการทดลองทางเคมี)" },
+    { id: 136, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Maximize efficiency", pos: "verb + noun", th: "เพิ่มประสิทธิภาพให้สูงสุด", ex: "The factory upgraded its machinery to maximize energy efficiency. (โรงงานอัปเกรดเครื่องจักรเพื่อเพิ่มประสิทธิภาพการใช้พลังงานให้สูงสุด)" },
+    { id: 137, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Enhance productivity", pos: "verb + noun", th: "เพิ่มผลิตภาพ", ex: "Flexible working hours can enhance employee productivity and morale. (ชั่วโมงการทำงานที่ยืดหยุ่นสามารถเพิ่มผลิตภาพและขวัญกำลังใจของพนักงานได้)" },
+    { id: 138, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Boost performance", pos: "verb + noun", th: "เพิ่มประสิทธิภาพการทำงาน", ex: "Regular feedback helps athletes boost their performance before competitions. (ข้อเสนอแนะอย่างสม่ำเสมอช่วยให้นักกีฬาเพิ่มประสิทธิภาพการแข่งขันก่อนลงสนาม)" },
+    { id: 139, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Sustain growth", pos: "verb + noun", th: "รักษาการเติบโต", ex: "Continuous innovation is necessary to sustain economic growth. (นวัตกรรมอย่างต่อเนื่องเป็นสิ่งจำเป็นเพื่อรักษาการเติบโตทางเศรษฐกิจ)" },
+    { id: 140, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Foster innovation", pos: "verb + noun", th: "ส่งเสริมนวัตกรรม", ex: "An open work culture encourages creativity and fosters innovation. (วัฒนธรรมการทำงานที่เปิดกว้างช่วยกระตุ้นความคิดสร้างสรรค์และส่งเสริมนวัตกรรม)" },
+    { id: 141, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Promote equality", pos: "verb + noun", th: "ส่งเสริมความเท่าเทียม", ex: "The charity works to promote gender equality in STEM fields. (องค์กรการกุศลทำงานเพื่อส่งเสริมความเท่าเทียมทางเพศในสาขาวิทยาศาสตร์และเทคโนโลยี)" },
+    { id: 142, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Encourage participation", pos: "verb + noun", th: "ส่งเสริมการมีส่วนร่วม", ex: "Teachers use group discussions to encourage participation from shy students. (ครูใช้การอภิปรายกลุ่มเพื่อส่งเสริมการมีส่วนร่วมจากนักเรียนที่ขี้อาย)" },
+    { id: 143, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Facilitate cooperation", pos: "verb + noun", th: "เอื้อให้เกิดความร่วมมือ", ex: "The new trade agreement will facilitate cooperation between neighboring nations. (ข้อตกลงการค้าฉบับใหม่จะเอื้อให้เกิดความร่วมมือระหว่างประเทศเพื่อนบ้าน)" },
+    { id: 144, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Strengthen ties", pos: "verb + noun", th: "กระชับความสัมพันธ์", ex: "Cultural exchange programs help strengthen ties between the two countries. (โครงการแลกเปลี่ยนวัฒนธรรมช่วยกระชับความสัมพันธ์ระหว่างสองประเทศ)" },
+    { id: 145, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Sever ties", pos: "verb + noun", th: "ตัดความสัมพันธ์", ex: "The brand decided to sever ties with the supplier over ethical concerns. (แบรนด์ตัดสินใจตัดความสัมพันธ์กับซัพพลายเออร์เนื่องจากความกังวลด้านจริยธรรม)" },
+    { id: 146, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Expand opportunities", pos: "verb + noun", th: "ขยายโอกาส", ex: "Online learning platforms expand educational opportunities for remote learners. (แพลตฟอร์มการเรียนรู้ออนไลน์ช่วยขยายโอกาสทางการศึกษาสำหรับผู้เรียนในพื้นที่ห่างไกล)" },
+    { id: 147, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Create incentives", pos: "verb + noun", th: "สร้างแรงจูงใจ", ex: "Tax breaks create incentives for companies to invest in clean technology. (การลดหย่อนภาษีช่วยสร้างแรงจูงใจให้บริษัทต่างๆ ลงทุนในเทคโนโลยีสะอาด)" },
+    { id: 148, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Address shortcomings", pos: "verb + noun", th: "จัดการข้อบกพร่อง", ex: "The software update addresses several security shortcomings found in earlier versions. (การอัปเดตซอฟต์แวร์ช่วยแก้ไขข้อบกพร่องด้านความปลอดภัยหลายจุดที่พบในเวอร์ชันก่อนหน้า)" },
+    { id: 149, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Rectify an error", pos: "verb + noun", th: "แก้ไขข้อผิดพลาด", ex: "The bank apologized and acted quickly to rectify the billing error. (ธนาคารขอโทษและรีบดำเนินการแก้ไขข้อผิดพลาดในการเรียกเก็บเงินอย่างรวดเร็ว)" },
+    { id: 150, cat: "3", catName: "ชุดที่ 3 (101–150)", en: "Overturn a decision", pos: "verb + noun", th: "พลิกคำตัดสิน", ex: "The Supreme Court voted to overturn the lower court's decision. (ศาลฎีกาลงมติพลิกคำตัดสินของศาลชั้นต้น)" },
+    { id: 151, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Curb inflation", pos: "verb + noun", th: "ควบคุมเงินเฟ้อ", ex: "The central bank raised interest rates to curb rising inflation. (ธนาคารกลางปรับขึ้นอัตราดอกเบี้ยเพื่อควบคุมภาวะเงินเฟ้อที่พุ่งสูงขึ้น)" },
+    { id: 152, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Stem the flow", pos: "verb + noun", th: "สกัดกั้นการไหล / ยับยั้งกระแส", ex: "Emergency workers built barriers to stem the flow of floodwater. (เจ้าหน้าที่ฉุกเฉินสร้างแนวกั้นเพื่อสกัดกั้นการไหลของน้ำท่วม)" },
+    { id: 153, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Deter crime", pos: "verb + noun", th: "ยับยั้งการเกิดอาชญากรรม", ex: "Better street lighting in residential neighborhoods helps deter crime. (แสงสว่างตามท้องถนนที่ดีขึ้นในย่านที่อยู่อาศัยช่วยยับยั้งการเกิดอาชญากรรม)" },
+    { id: 154, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Alleviate suffering", pos: "verb + noun", th: "บรรเทาความทุกข์ทรมาน", ex: "Medical aid was sent immediately to alleviate the suffering of disaster survivors. (ความช่วยเหลือทางการแพทย์ถูกส่งไปทันทีเพื่อบรรเทาความทุกข์ทรมานของผู้รอดชีวิตจากภัยพิบัติ)" },
+    { id: 155, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Relieve stress", pos: "verb + noun", th: "ผ่อนคลายความเครียด", ex: "Spending time in nature is an effective way to relieve daily stress. (การใช้เวลาอยู่กับธรรมชาติเป็นวิธีที่มีประสิทธิภาพในการผ่อนคลายความเครียดในแต่ละวัน)" },
+    { id: 156, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Elicit a response", pos: "verb + noun", th: "กระตุ้นให้เกิดการตอบสนอง / ดึงคำตอบออกมา", ex: "The survey questions were carefully worded to elicit an honest response. (คำถามในแบบสำรวจถูกเรียบเรียงอย่างระมัดระวังเพื่อดึงคำตอบที่ตรงไปตรงมาออกมา)" },
+    { id: 157, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Provoke a reaction", pos: "verb + noun", th: "ยั่วยุให้เกิดปฏิกิริยา", ex: "The politician's controversial remarks provoked an angry reaction from voters. (คำพูดที่เป็นประเด็นถกเถียงของนักการเมืองยั่วยุให้เกิดปฏิกิริยาไม่พอใจจากผู้มีสิทธิเลือกตั้ง)" },
+    { id: 158, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Incite violence", pos: "verb + noun", th: "ยุยงให้เกิดความรุนแรง", ex: "Social media platforms ban accounts that post hate speech to incite violence. (แพลตฟอร์มโซเชียลมีเดียระงับบัญชีที่โพสต์ถ้อยคำสร้างความเกลียดชังเพื่อยุยงให้เกิดความรุนแรง)" },
+    { id: 159, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Instill confidence", pos: "verb + noun", th: "ปลูกฝังความมั่นใจ", ex: "Supportive teachers help instill confidence in young learners. (ครูที่คอยสนับสนุนช่วยปลูกฝังความมั่นใจให้แก่ผู้เรียนรุ่นเยาว์)" },
+    { id: 160, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Cultivate a habit", pos: "verb + noun", th: "บ่มเพาะนิสัย", ex: "Reading for twenty minutes before bed helps cultivate a lifelong learning habit. (การอ่านหนังสือวันละยี่สิบนาทีก่อนนอนช่วยบ่มเพาะนิสัยรักการเรียนรู้ตลอดชีวิต)" },
+    { id: 161, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Nurture talent", pos: "verb + noun", th: "ฟูมฟักพรสวรรค์", ex: "Arts scholarships play a vital role in nurturing young talent. (ทุนการศึกษาด้านศิลปะมีบทบาทสำคัญในการฟูมฟักพรสวรรค์ของเยาวชน)" },
+    { id: 162, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Harness energy", pos: "verb + noun", th: "นำพลังงานมาใช้ประโยชน์", ex: "Wind turbines are designed to harness kinetic energy from the wind. (กังหันลมถูกออกแบบมาเพื่อนำพลังงานจลน์จากลมมาใช้ประโยชน์)" },
+    { id: 163, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Exploit a loophole", pos: "verb + noun", th: "ใช้ช่องโหว่ (ทางกฎหมาย/กฎระเบียบ) เพื่อหาประโยชน์", ex: "Some corporations exploit a tax loophole to avoid paying their fair share. (บางบริษัทใช้ช่องโหว่ทางภาษีเพื่อหลีกเลี่ยงการจ่ายภาษีอย่างเป็นธรรม)" },
+    { id: 164, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Allocate resources", pos: "verb + noun", th: "จัดสรรทรัพยากร", ex: "Hospitals must allocate resources efficiently during public health emergencies. (โรงพยาบาลต้องจัดสรรทรัพยากรอย่างมีประสิทธิภาพในช่วงภาวะฉุกเฉินด้านสาธารณสุข)" },
+    { id: 165, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Distribute wealth", pos: "verb + noun", th: "กระจายความมั่งคั่ง", ex: "Progressive tax policies aim to distribute wealth more fairly across society. (นโยบายภาษีก้าวหน้ามีเป้าหมายเพื่อกระจายความมั่งคั่งอย่างเป็นธรรมมากขึ้นทั่วสังคม)" },
+    { id: 166, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Reap the benefits", pos: "verb + noun", th: "เก็บเกี่ยวผลประโยชน์", ex: "Cities that invest in public transit reap the benefits of cleaner air. (เมืองที่ลงทุนในระบบขนส่งสาธารณะจะได้รับผลประโยชน์จากอากาศที่สะอาดขึ้น)" },
+    { id: 167, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Incur losses", pos: "verb + noun", th: "ประสบภาวะขาดทุน / ก่อให้เกิดความสูญเสีย", ex: "The airline incurred heavy losses when international flights were grounded. (สายการบินประสบภาวะขาดทุนอย่างหนักเมื่อเที่ยวบินระหว่างประเทศถูกระงับ)" },
+    { id: 168, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Sustain an injury", pos: "verb + noun", th: "ได้รับบาดเจ็บ", ex: "The midfielder sustained a knee injury during the second half of the match. (กองกลางได้รับบาดเจ็บที่หัวเข่าระหว่างการแข่งขันครึ่งหลัง)" },
+    { id: 169, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Undergo surgery", pos: "verb + noun", th: "เข้ารับการผ่าตัด", ex: "Patients must fast for several hours before they undergo surgery. (ผู้ป่วยต้องงดอาหารและน้ำเป็นเวลาหลายชั่วโมงก่อนเข้ารับการผ่าตัด)" },
+    { id: 170, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Administer a test", pos: "verb + noun", th: "ดำเนินการจัดสอบ / ให้การทดสอบ", ex: "Proctors administer the standardized test under strict timing rules. (ผู้คุมสอบดำเนินการจัดสอบมาตรฐานภายใต้กฎการจับเวลาอย่างเข้มงวด)" },
+    { id: 171, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Prescribe medication", pos: "verb + noun", th: "สั่งจ่ายยา", ex: "Only licensed physicians are authorized to prescribe prescription medication. (เฉพาะแพทย์ที่มีใบอนุญาตเท่านั้นที่มีอำนาจสั่งจ่ายยาตามใบสั่งแพทย์)" },
+    { id: 172, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Diagnose a disease", pos: "verb + noun", th: "วินิจฉัยโรค", ex: "Early screening allows doctors to diagnose a disease before symptoms worsen. (การตรวจคัดกรองแต่เนิ่นๆ ช่วยให้แพทย์วินิจฉัยโรคได้ก่อนที่อาการจะแย่ลง)" },
+    { id: 173, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Contradict a statement", pos: "verb + noun", th: "ขัดแย้งกับคำกล่าวอ้าง", ex: "Security camera footage contradicted the witness's earlier statement. (ภาพจากกล้องวงจรปิดขัดแย้งกับคำให้การก่อนหน้านี้ของพยาน)" },
+    { id: 174, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Refute an argument", pos: "verb + noun", th: "หักล้างข้อโต้แย้ง", ex: "She presented statistical data to refute her opponent's argument. (เธอนำเสนอข้อมูลทางสถิติเพื่อหักล้างข้อโต้แย้งของฝ่ายตรงข้าม)" },
+    { id: 175, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Substantiate a claim", pos: "verb + noun", th: "พิสูจน์ยืนยันข้อกล่าวอ้างด้วยหลักฐาน", ex: "Scientists must provide reproducible results to substantiate a claim. (นักวิทยาศาสตร์ต้องแสดงผลลัพธ์ที่ทำซ้ำได้เพื่อพิสูจน์ยืนยันข้อกล่าวอ้าง)" },
+    { id: 176, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Corroborate evidence", pos: "verb + noun", th: "สนับสนุน/ยืนยันความถูกต้องของหลักฐาน", ex: "Independent lab tests corroborated the forensic evidence found at the scene. (การทดสอบในห้องแล็บอิสระช่วยยืนยันความถูกต้องของหลักฐานทางนิติวิทยาศาสตร์ที่พบในที่เกิดเหตุ)" },
+    { id: 177, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Fabricate a story", pos: "verb + noun", th: "กุเรื่อง / ปั้นเรื่องเท็จ", ex: "The reporter was fired after admitting he had fabricated the entire story. (นักข่าวถูกไล่ออกหลังจากยอมรับว่าเขากุเรื่องทั้งหมดขึ้นมาเอง)" },
+    { id: 178, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Distort the truth", pos: "verb + noun", th: "บิดเบือนความจริง", ex: "Selective editing can easily distort the truth in news reporting. (การตัดต่อเพียงบางส่วนสามารถบิดเบือนความจริงในการรายงานข่าวได้อย่างง่ายดาย)" },
+    { id: 179, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Conceal the identity", pos: "verb + noun", th: "ปกปิดตัวตน", ex: "The witness wore a disguise to conceal her identity during the trial. (พยานสวมชุดปลอมตัวเพื่อปกปิดตัวตนระหว่างการพิจารณาคดี)" },
+    { id: 180, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Disclose information", pos: "verb + noun", th: "เปิดเผยข้อมูล (ที่เป็นความลับ/ทางการ)", ex: "Companies are legally required to disclose financial information to shareholders. (บริษัทต่างๆ มีหน้าที่ตามกฎหมายที่จะต้องเปิดเผยข้อมูลทางการเงินแก่ผู้ถือหุ้น)" },
+    { id: 181, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Divulge a secret", pos: "verb + noun", th: "แพร่งพรายความลับ", ex: "Journalists protect their sources and refuse to divulge confidential secrets. (นักข่าวปกป้องแหล่งข่าวของตนและปฏิเสธที่จะแพร่งพรายความลับ)" },
+    { id: 182, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Waive a fee", pos: "verb + noun", th: "ยกเว้นค่าธรรมเนียม", ex: "The university agreed to waive the application fee for low-income students. (มหาวิทยาลัยตกลงยกเว้นค่าธรรมเนียมการสมัครให้แก่นักเรียนที่มีรายได้น้อย)" },
+    { id: 183, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Levy a tax", pos: "verb + noun", th: "เรียกเก็บภาษี", ex: "The government plans to levy a tax on single-use plastic packaging. (รัฐบาลวางแผนที่จะเรียกเก็บภาษีจากบรรจุภัณฑ์พลาสติกแบบใช้ครั้งเดียวทิ้ง)" },
+    { id: 184, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Evade taxes", pos: "verb + noun", th: "หลีกเลี่ยงภาษี (อย่างผิดกฎหมาย)", ex: "Using offshore shell companies to evade taxes is a serious criminal offense. (การใช้บริษัทนอมินีในต่างประเทศเพื่อหลีกเลี่ยงภาษีถือเป็นความผิดทางอาญาร้ายแรง)" },
+    { id: 185, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Default on a loan", pos: "verb + noun", th: "ผิดนัดชำระหนี้เงินกู้", ex: "Borrowers who default on a loan risk losing their collateral and credit score. (ผู้กู้ที่ผิดนัดชำระหนี้เงินกู้มีความเสี่ยงที่จะสูญเสียหลักประกันและเสียประวัติเครดิต)" },
+    { id: 186, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Bridge the gap", pos: "verb + noun", th: "เชื่อมช่องว่าง / ลดความแตกต่าง", ex: "Mentorship programs help bridge the gap between academic theory and industry practice. (โครงการพี่เลี้ยงช่วยเชื่อมช่องว่างระหว่างทฤษฎีทางวิชาการกับการปฏิบัติจริงในภาคอุตสาหกรรม)" },
+    { id: 187, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Narrow the divide", pos: "verb + noun", th: "ลดความแตกแยก/ช่องว่างให้แคบลง", ex: "Expanding rural broadband access helps narrow the digital divide. (การขยายการเข้าถึงอินเทอร์เน็ตความเร็วสูงในชนบทช่วยลดช่องว่างทางดิจิทัลให้แคบลง)" },
+    { id: 188, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Pave the way", pos: "verb + noun", th: "ปูทาง / เปิดโอกาสให้เกิดขึ้น", ex: "Breakthroughs in battery technology paved the way for affordable electric vehicles. (ความก้าวหน้าครั้งสำคัญในเทคโนโลยีแบตเตอรี่ได้ปูทางไปสู่รถยนต์ไฟฟ้าในราคาที่จับต้องได้)" },
+    { id: 189, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Set a benchmark", pos: "verb + noun", th: "กำหนดเกณฑ์มาตรฐาน", ex: "The new solar plant set a benchmark for clean energy efficiency in the region. (โรงไฟฟ้าพลังงานแสงอาทิตย์แห่งใหม่ได้กำหนดเกณฑ์มาตรฐานด้านประสิทธิภาพพลังงานสะอาดในภูมิภาค)" },
+    { id: 190, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Surpass expectations", pos: "verb + noun", th: "เหนือความคาดหมาย", ex: "The film's box office revenue far surpassed industry expectations. (รายได้บ็อกซ์ออฟฟิศของภาพยนตร์เรื่องนี้สูงเกินความคาดหมายของวงการไปมาก)" },
+    { id: 191, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Jeopardize a career", pos: "verb + noun", th: "ทำให้อาชีพการงานตกอยู่ในความเสี่ยง", ex: "Publishing plagiarized research can permanently jeopardize a scientist's career. (การตีพิมพ์งานวิจัยที่ลอกเลียนแบบผู้อื่นอาจทำให้อาชีพของนักวิทยาศาสตร์ตกอยู่ในความเสี่ยงอย่างถาวร)" },
+    { id: 192, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Compromise safety", pos: "verb + noun", th: "ทำให้ความปลอดภัยลดลง/ตกอยู่ในอันตราย", ex: "Cutting corners during construction can seriously compromise building safety. (การลดต้นทุนแบบมักง่ายระหว่างการก่อสร้างอาจทำให้ความปลอดภัยของอาคารตกอยู่ในอันตรายอย่างร้ายแรง)" },
+    { id: 193, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Undermine authority", pos: "verb + noun", th: "บ่อนทำลายอำนาจหน้าที่", ex: "Publicly contradicting the manager undermines her authority in front of the staff. (การโต้แย้งผู้จัดการต่อหน้าสาธารณชนเป็นการบ่อนทำลายอำนาจหน้าที่ของเธอต่อหน้าพนักงาน)" },
+    { id: 194, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Abolish a practice", pos: "verb + noun", th: "ยกเลิกธรรมเนียมปฏิบัติ / กฎเกณฑ์", ex: "The organization campaigned for years to abolish the outdated practice. (องค์กรรณรงค์มานานหลายปีเพื่อยกเลิกธรรมเนียมปฏิบัติที่ล้าสมัยนี้)" },
+    { id: 195, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Revoke a license", pos: "verb + noun", th: "เพิกถอนใบอนุญาต", ex: "Authorities can revoke a driver's license for repeated reckless driving. (เจ้าหน้าที่สามารถเพิกถอนใบอนุญาตขับขี่ได้หากขับรถโดยประมาทซ้ำซาก)" },
+    { id: 196, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Adjourn a meeting", pos: "verb + noun", th: "เลื่อนหรือปิดการประชุมชั่วคราว", ex: "With no further items on the agenda, the chairperson adjourned the meeting. (เมื่อไม่มีวาระอื่นเพิ่มเติม ประธานจึงสั่งปิดการประชุม)" },
+    { id: 197, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Convene a meeting", pos: "verb + noun", th: "เรียกประชุม", ex: "The board convened an emergency meeting to discuss the sudden market drop. (คณะกรรมการเรียกประชุมฉุกเฉินเพื่อหารือเกี่ยวกับการดิ่งลงอย่างกะทันหันของตลาด)" },
+    { id: 198, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Ratify a treaty", pos: "verb + noun", th: "ให้สัตยาบันสนธิสัญญา", ex: "Over a hundred nations voted to ratify the international climate treaty. (กว่าหนึ่งร้อยประเทศลงมติให้สัตยาบันสนธิสัญญาสภาพภูมิอากาศระหว่างประเทศ)" },
+    { id: 199, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Broker a deal", pos: "verb + noun", th: "เป็นตัวกลางเจรจาต่อรองข้อตกลง", ex: "Diplomats worked behind the scenes to broker a peace deal between the rivals. (นักการทูตทำงานเบื้องหลังเพื่อเป็นตัวกลางเจรจาข้อตกลงสันติภาพระหว่างคู่ขัดแย้ง)" },
+    { id: 200, cat: "4", catName: "ชุดที่ 4 (151–200)", en: "Spearhead a campaign", pos: "verb + noun", th: "เป็นผู้นำ/หัวหอกในการรณรงค์", ex: "Youth activists spearheaded a global campaign against single-use plastics. (นักกิจกรรมเยาวชนเป็นหัวหอกในการรณรงค์ระดับโลกเพื่อต่อต้านพลาสติกแบบใช้ครั้งเดียวทิ้ง)" }
+  ];
+
+  document.getElementById("totalSubtitle").textContent = `รวมทั้งหมด ${allCards.length} คำ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)`;
+
+  let deck = [];
+  let currentIndex = 0;
+  let knownList = [];
+  let unknownList = [];
+  let isReviewMode = false;
+  let isAnimating = false;
+
+  const flashcard = document.getElementById("flashcard");
+  const swipeWrapper = document.getElementById("swipeWrapper");
+  const stampKnown = document.getElementById("stampKnown");
+  const stampUnknown = document.getElementById("stampUnknown");
+  const posPill = document.getElementById("posPill");
+  const idiomText = document.getElementById("idiomText");
+  const meaningLabel = document.getElementById("meaningLabel");
+  const meaningText = document.getElementById("meaningText");
+  const exampleText = document.getElementById("exampleText");
+  const cardCatFront = document.getElementById("cardCatFront");
+  const cardCatBack = document.getElementById("cardCatBack");
+  const cardNumFront = document.getElementById("cardNumFront");
+  const cardNumBack = document.getElementById("cardNumBack");
+  const counterText = document.getElementById("counterText");
+  const progressFill = document.getElementById("progressFill");
+  const modeBadge = document.getElementById("modeBadge");
+  const studyArea = document.getElementById("studyArea");
+  const summaryArea = document.getElementById("summaryArea");
+
+  function initDeck(cards, review = false) {
+    deck = [...cards];
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    isReviewMode = review;
+    isAnimating = false;
+
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    modeBadge.innerHTML = isReviewMode ? '<span class="badge-review">โหมดทวนคำที่ปัดซ้าย</span>' : '';
+
+    renderCard(true);
+  }
+
+  function changeCategory() {
+    const selected = document.getElementById("categorySelect").value;
+    const filtered = selected === "all"
+      ? allCards
+      : allCards.filter(item => item.cat === selected);
+    initDeck(filtered, false);
+  }
+
+  function shuffleDeck() {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    renderCard(true);
+  }
+
+  function resetCardPosition() {
+    swipeWrapper.classList.add("dragging");
+    swipeWrapper.style.transform = "translateX(0px) rotate(0deg)";
+    swipeWrapper.style.opacity = "1";
+    stampKnown.style.opacity = "0";
+    stampUnknown.style.opacity = "0";
+    void swipeWrapper.offsetWidth;
+    swipeWrapper.classList.remove("dragging");
+  }
+
+  function renderCard(instant = false) {
+    flashcard.classList.remove("is-flipped");
+    resetCardPosition();
+    const item = deck[currentIndex];
+
+    const updateContent = () => {
+      posPill.textContent = item.pos;
+      idiomText.textContent = item.en;
+      meaningLabel.textContent = `คำแปล (${item.pos})`;
+      meaningText.textContent = item.th;
+      exampleText.textContent = item.ex;
+      cardCatFront.textContent = item.catName;
+      cardCatBack.textContent = item.catName;
+      cardNumFront.textContent = `#${item.id}`;
+      cardNumBack.textContent = `#${item.id}`;
+    };
+
+    if (instant) {
+      updateContent();
+    } else {
+      setTimeout(updateContent, 60);
+    }
+
+    counterText.textContent = `การ์ดที่ ${currentIndex + 1} / ${deck.length}`;
+    const percent = (currentIndex / deck.length) * 100;
+    progressFill.style.width = `${percent}%`;
+  }
+
+  function flipCard() {
+    if (isAnimating) return;
+    flashcard.classList.toggle("is-flipped");
+  }
+
+  function triggerSwipe(direction) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const isRight = direction === "right";
+    const flyX = isRight ? window.innerWidth * 1.1 : -window.innerWidth * 1.1;
+    const rotateDeg = isRight ? 18 : -18;
+
+    stampKnown.style.opacity = isRight ? "1" : "0";
+    stampUnknown.style.opacity = isRight ? "0" : "1";
+
+    swipeWrapper.classList.remove("dragging");
+    swipeWrapper.style.transform = `translateX(${flyX}px) rotate(${rotateDeg}deg)`;
+    swipeWrapper.style.opacity = "0";
+
+    setTimeout(() => {
+      const currentCard = deck[currentIndex];
+      if (isRight) {
+        knownList.push(currentCard);
+      } else {
+        unknownList.push(currentCard);
+      }
+
+      currentIndex++;
+      isAnimating = false;
+      if (currentIndex < deck.length) {
+        renderCard(true);
+      } else {
+        showSummary();
+      }
+    }, 260);
+  }
+
+  // Touch & Mouse Swipe Gesture Handling
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let isDragging = false;
+  let hasMoved = false;
+
+  const scene = document.getElementById("cardScene");
+
+  function onPointerDown(e) {
+    if (isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    startX = point.clientX;
+    startY = point.clientY;
+    currentX = 0;
+    isDragging = true;
+    hasMoved = false;
+    swipeWrapper.classList.add("dragging");
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging || isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    const dx = point.clientX - startX;
+    const dy = point.clientY - startY;
+
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+      hasMoved = true;
+    }
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (e.cancelable) e.preventDefault();
+      currentX = dx;
+      const rotate = dx * 0.05;
+      swipeWrapper.style.transform = `translateX(${dx}px) rotate(${rotate}deg)`;
+
+      const threshold = 95;
+      if (dx > 15) {
+        stampKnown.style.opacity = Math.min(dx / threshold, 1).toFixed(2);
+        stampUnknown.style.opacity = "0";
+      } else if (dx < -15) {
+        stampUnknown.style.opacity = Math.min(Math.abs(dx) / threshold, 1).toFixed(2);
+        stampKnown.style.opacity = "0";
+      } else {
+        stampKnown.style.opacity = "0";
+        stampUnknown.style.opacity = "0";
+      }
+    }
+  }
+
+  function onPointerUp() {
+    if (!isDragging) return;
+    isDragging = false;
+    swipeWrapper.classList.remove("dragging");
+
+    if (!hasMoved) {
+      flipCard();
+      return;
+    }
+
+    const swipeThreshold = 90;
+    if (currentX > swipeThreshold) {
+      triggerSwipe("right");
+    } else if (currentX < -swipeThreshold) {
+      triggerSwipe("left");
+    } else {
+      resetCardPosition();
+    }
+  }
+
+  scene.addEventListener("touchstart", onPointerDown, { passive: true });
+  scene.addEventListener("touchmove", onPointerMove, { passive: false });
+  scene.addEventListener("touchend", onPointerUp);
+
+  scene.addEventListener("mousedown", onPointerDown);
+  window.addEventListener("mousemove", onPointerMove);
+  window.addEventListener("mouseup", onPointerUp);
+
+  // Keyboard shortcuts (Left / Right / Space)
+  window.addEventListener("keydown", (e) => {
+    if (studyArea.style.display === "none") return;
+    if (e.key === "ArrowRight") triggerSwipe("right");
+    else if (e.key === "ArrowLeft") triggerSwipe("left");
+    else if (e.key === " ") { e.preventDefault(); flipCard(); }
+  });
+
+  function showSummary() {
+    progressFill.style.width = "100%";
+    studyArea.style.display = "none";
+    summaryArea.style.display = "block";
+
+    document.getElementById("knownCount").textContent = knownList.length;
+    document.getElementById("unknownCount").textContent = unknownList.length;
+
+    const reviewBtn = document.getElementById("reviewBtn");
+    if (unknownList.length > 0) {
+      reviewBtn.style.display = "flex";
+      reviewBtn.textContent = `🔁 ทวนเฉพาะคำที่ปัดซ้าย (${unknownList.length} คำ)`;
+      document.getElementById("summaryTitle").textContent = "จบรอบนี้แล้ว!";
+      document.getElementById("summaryDesc").textContent = "มาทวนคำศัพท์ที่ปัดซ้ายเก็บไว้กันต่อได้เลย";
+    } else {
+      reviewBtn.style.display = "none";
+      document.getElementById("summaryTitle").textContent = "ยอดเยี่ยม! จำได้ครบทุกคำ 🎉";
+      document.getElementById("summaryDesc").textContent = "คุณปัดขวาจำได้ครบ 100% แล้ว";
+    }
+  }
+
+  function startReview() {
+    if (unknownList.length > 0) {
+      initDeck(unknownList, true);
+    }
+  }
+
+  changeCategory();
+</script>
+</body>
+</html>
